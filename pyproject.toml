@@ -30,7 +30,7 @@ parison-partitions = "parison.partition_discovery:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-parison = ["schemas/*.json"]
+parison = ["schemas/*.json", "parison.svg"]
 
 [tool.setuptools.dynamic]
 version = {attr = "parison.__version__"}

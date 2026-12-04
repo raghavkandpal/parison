@@ -1,5 +1,7 @@
 # Parison
 
+<img src="src/parison/parison.svg" alt="" width="64" height="64">
+
 Local-first, deterministic output comparison for data pipeline refactors and migrations.
 
 Parison is an independent data-engineering side project. The proposed product compares baseline and candidate outputs under a reviewed, reusable recipe, then produces machine-readable results and a portable investigation report. It does not require an AI model or upload datasets to a hosted service.

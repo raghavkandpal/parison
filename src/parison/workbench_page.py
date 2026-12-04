@@ -1,5 +1,7 @@
 """Embedded interface for the local Parison Workbench."""
 
+from importlib.resources import files
+
 RECONCILIATION_SCRIPT = r"""
 const reconciliationForm=document.getElementById('reconciliation-form'),reconciliationEntries=document.getElementById('reconciliation-entries'),reconciliationStatus=document.getElementById('reconciliation-status'),reconciliationReview=document.getElementById('reconciliation-review'),reconciliationReviewRows=document.getElementById('reconciliation-review-rows'),reconciliationRunStatus=document.getElementById('reconciliation-run-status'),reconciliationStart=document.getElementById('reconciliation-start'),reconciliationCancel=document.getElementById('reconciliation-cancel'),reconciliationResult=document.getElementById('reconciliation-result'),reconciliationResultRows=document.getElementById('reconciliation-result-rows'),reconciliationDiagnosis=document.getElementById('reconciliation-diagnosis'),reconciliationDiagnosisRows=document.getElementById('reconciliation-diagnosis-rows');
 function renderReconciliationDiagnosis(diagnosis,target){const counts=diagnosis.reason_counts;target.replaceChildren();rows({'Overall outcome':diagnosis.outcome,'Alignment outcome':diagnosis.alignment_outcome,'Alignment reasons':diagnosis.alignment_reason_codes,'Dataset parity · PASS':diagnosis.dataset_outcome_counts.PASS,'Dataset parity · FAIL':diagnosis.dataset_outcome_counts.FAIL,'Dataset parity · INCONCLUSIVE':diagnosis.dataset_outcome_counts.INCONCLUSIVE,'Identity · duplicate keys':counts.identity_duplicate_keys,'Identity · null key rows':counts.identity_null_key_rows,'Reference · orphan rows':counts.reference_orphan_rows,'Reference · ambiguous parent rows':counts.reference_ambiguous_parent_rows,'Reference · null failure rows':counts.reference_null_failure_rows,'Conservation · different groups':counts.conservation_different_groups,'Conservation · child only groups':counts.conservation_child_only_groups,'Conservation · duplicate parent groups':counts.conservation_duplicate_parent_groups,'Conservation · null measure rows':counts.conservation_null_measure_rows,'Conservation · parents without children':counts.conservation_parent_without_children_groups},'',target)}
@@ -229,7 +231,7 @@ PAGE = (
 :root{font:15px/1.5 system-ui,sans-serif;color:#172033;background:#f4f6f9;--canvas:#f4f6f9;--surface:#fff;--surface-subtle:#f8fafc;--ink:#172033;--ink-strong:#101828;--ink-muted:#475467;--ink-soft:#667085;--border:#d0d5dd;--border-strong:#98a2b3;--nav:#101828;--nav-hover:#1d2939;--nav-active:#344054;--nav-text:#d0d5dd;--nav-muted:#98a2b3;--action:#175cd3;--action-hover:#1849a9;--focus:#84adff;--success:#027a48;--success-surface:#ecfdf3;--error:#b42318;--error-surface:#fef3f2;--info-surface:#eef4ff;--space-1:.25rem;--space-2:.5rem;--space-3:.75rem;--space-4:1rem;--space-6:1.5rem;--space-8:2rem}
 *{box-sizing:border-box}body{margin:0}.shell{min-height:100vh;display:grid;grid-template-columns:15rem 1fr}
 aside{background:var(--nav);color:var(--nav-text);padding:1.75rem var(--space-4);display:flex;flex-direction:column;gap:var(--space-8)}
-.brand{padding:0 var(--space-3)}.brand strong{display:block;color:#fff;font-size:1.15rem}.brand span{font-size:.8rem;color:var(--nav-muted)}
+.brand{display:flex;align-items:center;gap:.65rem;padding:0 var(--space-3)}.brand svg{display:block;width:2.125rem;height:2.125rem}.brand strong{display:block;color:#fff;font-size:1.15rem}.brand span{font-size:.8rem;color:var(--nav-muted)}
 nav{display:grid;gap:.35rem}.nav-item{display:flex;justify-content:space-between;align-items:center;width:100%;padding:.65rem var(--space-3);border:0;border-radius:.45rem;background:transparent;color:var(--nav-text);text-align:left;font-weight:400}
 .nav-item:hover{background:var(--nav-hover)}.nav-item.active{background:var(--nav-active);color:#fff;font-weight:650}.nav-item[aria-disabled=true]{color:var(--nav-muted);cursor:default}.nav-item[aria-disabled=true]:hover{background:transparent}
 .soon{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em}
@@ -262,7 +264,7 @@ h3{margin:0 0 var(--space-2);font-size:1.1rem}.control-note{color:var(--ink-mute
 </style>
 </head>
 <body><div class="shell">
-<aside><div class="brand"><strong>Parison</strong><span>Verification workbench</span></div>
+<aside><div class="brand"><div aria-hidden="true">__PARISON_ICON__</div><div><strong>Parison</strong><span>Verification workbench</span></div></div>
 <nav aria-label="Workbench activities">
 <button class="nav-item" data-view="plans" type="button">Plans</button>
 <button class="nav-item" data-view="run" type="button">Run</button>
@@ -435,5 +437,6 @@ __RECONCILIATION__
     .replace("__POLICY_REVIEW__", POLICY_REVIEW_SCRIPT)
     .replace("__SUITE_SERIES__", SUITE_SERIES_SCRIPT)
     .replace("__RECONCILIATION__", RECONCILIATION_SCRIPT)
+    .replace("__PARISON_ICON__", files("parison").joinpath("parison.svg").read_text(encoding="utf-8"))
     .encode()
 )

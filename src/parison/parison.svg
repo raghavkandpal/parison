@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Parison</title>
+  <rect x="1.5" y="1.5" width="125" height="125" rx="26" fill="#101828" stroke="#344054" stroke-width="3"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M46 36H34v56h12m36-56h12v56H82" stroke="#84ADFF" stroke-width="7.5"/>
+    <path d="M54 57h20M54 71h20" stroke="#EEF4FF" stroke-width="7"/>
+  </g>
+</svg>

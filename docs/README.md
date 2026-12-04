@@ -6,6 +6,8 @@ Start with [the current development state](CURRENT.md) for the active version an
 
 ## 2.4 — ten-feature migration verification train — research
 
+- [Workbench icon](2.4/321-workbench-icon.md)
+
 - [Ten-feature research, PostgreSQL lifecycle support, scope and acceptance gates](2.4/275-ten-feature-research-and-roadmap.md)
 
 - [N-table acquisition prerequisites and continuation handoff](2.4/276-collection-acquisition-prerequisites.md)
